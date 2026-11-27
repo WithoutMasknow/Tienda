@@ -7,11 +7,19 @@
  * Restricciones: sin struct, sin archivos, búsqueda propia (sin strcmp/qsort).
  */
 #include <stdio.h>
+#include <stdlib.h>
 
 #define MAX_PROD 5      /* Cantidad máxima de productos */
 #define LONG_NOMBRE 30  /* Largo máximo del nombre      */
 
 /* ---------- Utilidades de texto (lógica propia) ---------- */
+void Limpieza()
+{
+    printf("\nPresione Enter para continuar...");
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
+    system("cls");
+}
 
 /* Convierte una letra a minúscula */
 char minuscula(char c) {
@@ -100,6 +108,7 @@ float leerReal(const char *mensaje) {
 /* Devuelve la posición del producto o -1 si no existe */
 int buscarProducto(char (*nombres)[LONG_NOMBRE], int total, const char *buscado) {
     int i;
+    Limpieza();
     for (i = 0; i < total; i++) {
         if (sonIguales(*(nombres + i), buscado)) return i;
     }
@@ -111,7 +120,7 @@ int buscarProducto(char (*nombres)[LONG_NOMBRE], int total, const char *buscado)
 void ingresarProducto(char (*nombres)[LONG_NOMBRE], int *cantidades,
                       float *tiempos, float *recursos, int *total) {
     char nombre[LONG_NOMBRE];
-
+    Limpieza();
     if (*total >= MAX_PROD) {
         printf("\n  Ya se registraron los %d productos. Elimine uno para agregar otro.\n", MAX_PROD);
         return;
@@ -132,6 +141,7 @@ void ingresarProducto(char (*nombres)[LONG_NOMBRE], int *cantidades,
 void mostrarProductos(char (*nombres)[LONG_NOMBRE], int *cantidades,
                       float *tiempos, float *recursos, int total) {
     int i;
+    Limpieza();
     if (total == 0) {
         printf("\n  No hay productos registrados.\n");
         return;
@@ -148,7 +158,7 @@ void editarProducto(char (*nombres)[LONG_NOMBRE], int *cantidades,
                     float *tiempos, float *recursos, int total) {
     char buscado[LONG_NOMBRE], nuevo[LONG_NOMBRE];
     int pos, opcion;
-
+    Limpieza();
     if (total == 0) {
         printf("\n  No hay productos para editar.\n");
         return;
@@ -186,7 +196,7 @@ void eliminarProducto(char (*nombres)[LONG_NOMBRE], int *cantidades,
                       float *tiempos, float *recursos, int *total) {
     char buscado[LONG_NOMBRE];
     int pos, i;
-
+    Limpieza();
     if (*total == 0) {
         printf("\n  No hay productos para eliminar.\n");
         return;
@@ -209,6 +219,7 @@ void eliminarProducto(char (*nombres)[LONG_NOMBRE], int *cantidades,
 }
 
 void definirDisponibilidad(float *tiempoDisp, float *recursosDisp) {
+    Limpieza();
     printf("\n--- Disponibilidad de la fabrica ---\n");
     *tiempoDisp   = leerReal("Tiempo de produccion disponible (horas): ");
     *recursosDisp = leerReal("Recursos totales disponibles: ");
@@ -219,6 +230,7 @@ void calcularProduccion(int *cantidades, float *tiempos, float *recursos,
                         int total, float tiempoDisp, float recursosDisp) {
     int i;
     float tiempoTotal = 0, recursosTotal = 0;
+    Limpieza();
 
     if (total == 0) {
         printf("\n  Primero registre productos.\n");
@@ -260,6 +272,7 @@ int main(void) {
     float tiempoDisp = 0, recursosDisp = 0;
 
     do {
+        Limpieza();
         printf("\n===== PRODUCCION DE COMPONENTES ELECTRONICOS =====\n");
         printf("1. Ingresar producto\n");
         printf("2. Mostrar productos\n");
